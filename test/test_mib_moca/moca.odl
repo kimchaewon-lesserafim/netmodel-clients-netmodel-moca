@@ -1,0 +1,19 @@
+object MoCA {
+    object Interface[] {
+        %unique %key string Alias;
+        string MACAddress;
+        string Status;
+        int32 MaxBitRate;
+        bool Upstream;
+    }
+}
+
+%populate {
+    object MoCA.Interface {
+        instance add("MOCA0") {
+            parameter MACAddress = "11:22:33:44:55:66";
+            parameter MaxBitRate = 2500;
+            parameter Upstream = true;
+        }
+    }
+}

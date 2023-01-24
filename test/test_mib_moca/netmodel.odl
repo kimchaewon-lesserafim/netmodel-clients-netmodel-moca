@@ -1,0 +1,23 @@
+object NetModel {
+    object Intf[] {
+        %unique %key string Alias;
+        string InterfacePath = "Device.MoCA.Interface.1.";
+        string MACAddress = "";
+        int32 MaxBitRateEnabled = 0;
+
+        void setFlag(%in %mandatory ssv_string flag,
+                     %in string condition ="",
+                     %in string traverse = "this");
+
+        void clearFlag(%in %mandatory ssv_string flag,
+                       %in string condition = "",
+                       %in string traverse = "this");
+    }
+}
+
+%populate {
+    object NetModel.Intf {
+        instance add("mocaIntf-MOCA0") {
+        }
+    }
+}

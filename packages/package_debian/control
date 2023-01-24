@@ -1,0 +1,9 @@
+Source: netmodel-moca
+Section: devel
+Priority: optional
+Maintainer: Softathome <support.opensource@softathome.com>
+
+Package: netmodel-moca
+Architecture: amd64
+Depends: ${shlibs:Depends}
+Description: Network Model MoCA client
