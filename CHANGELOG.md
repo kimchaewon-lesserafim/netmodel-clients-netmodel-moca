@@ -7,7 +7,10 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+
+## Release v0.1.0 - 2023-01-24(10:04:33 +0000)
+
 ### New
 
-- [netmodel][MoCA]  MoCa interfaces must be synchronised with NetModel
+- MoCa interfaces must be synchronised with NetModel
 
