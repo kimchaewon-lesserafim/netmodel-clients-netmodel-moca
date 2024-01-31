@@ -1,7 +1,8 @@
 variables:
-  BUILD_DEPS: libamxc libamxj libamxd libamxp libamxb libamxo libamxs libamxm sah-lib-sahtrace-dev libnetmodel
-  TEST_DEPS: libamxj
+  PC_PACKAGE_DEPS: libamxc libamxj libamxd libamxp libamxb libamxo libamxs libamxm sah-lib-sahtrace-dev libnetmodel
+  PC_RUN_TEST: "on"
   BUILD_TARGET: netmodel-moca
+  PC_DOC_CHECK: "off"
 
 include:
   - remote: 'https://gitlab.com/soft.at.home/ci/gitlab-ci/raw/main/ambiorix-default-pipeline.yml'
