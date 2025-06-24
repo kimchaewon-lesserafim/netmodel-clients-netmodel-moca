@@ -2,6 +2,7 @@ object NetModel {
     object Intf[] {
         %unique %key string Alias;
         string InterfacePath = "Device.MoCA.Interface.1.";
+        string Status_ext = "";
         string MACAddress = "";
         int32 MaxBitRateEnabled = 0;
 

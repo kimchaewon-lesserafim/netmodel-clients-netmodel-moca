@@ -70,6 +70,7 @@ int test_teardown(void** state);
 
 void test_can_start_mib(void** state);
 void test_upstream_flag_is_set_and_cleared(void** state);
+void test_netdev_flag_is_set_and_cleared(void** state);
 void test_can_stop_mib(void** state);
 
 #endif // __TEST_MIB_MOCA_START_STOP_H__

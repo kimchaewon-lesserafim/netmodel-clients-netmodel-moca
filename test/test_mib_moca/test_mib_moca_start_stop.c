@@ -212,8 +212,8 @@ void test_can_start_mib(UNUSED void** state) {
 
     // make sure values are synced
     assert_int_equal(amxd_object_get_params(netmodel, &params, amxd_dm_access_protected), 0);
-//    assert_string_equal(GET_CHAR(&params, "MACAddress"), "11:22:33:44:55:66");
-//    assert_int_equal(GET_INT32(&params, "MaxBitRateEnabled"), 2500);
+    assert_string_equal(GET_CHAR(&params, "MACAddress"), "11:22:33:44:55:66");
+    assert_int_equal(GET_INT32(&params, "MaxBitRateEnabled"), 2500);
     assert_flag_is_set("upstream");
 
     // change values in MoCA and verify that the NetModel values are synced
@@ -280,6 +280,35 @@ void test_upstream_flag_is_set_and_cleared(UNUSED void** state) {
     handle_events();
     // check: flag 'upstream' should be set
     assert_flag_is_set("upstream");
+}
+
+void test_netdev_flag_is_set_and_cleared(UNUSED void** state) {
+    amxd_trans_t trans;
+    amxd_dm_t* dm = test_get_dm();
+    amxd_object_t* intf = NULL;
+
+    intf = amxd_dm_findf(dm, "MoCA.Interface.MOCA0.");
+    assert_non_null(intf);
+
+    // step: set 'Status' to Down
+    amxd_trans_init(&trans);
+    amxd_trans_select_object(&trans, intf);
+    amxd_trans_set_value(cstring_t, &trans, "Status", "Down");
+    assert_int_equal(amxd_trans_apply(&trans, dm), 0);
+    amxd_trans_clean(&trans);
+    handle_events();
+    // check: flag 'upstream' should be set
+    assert_flag_is_set("netdev");
+
+    // step: set 'Status' to NotPresent
+    amxd_trans_init(&trans);
+    amxd_trans_select_object(&trans, intf);
+    amxd_trans_set_value(cstring_t, &trans, "Status", "NotPresent");
+    assert_int_equal(amxd_trans_apply(&trans, dm), 0);
+    amxd_trans_clean(&trans);
+    handle_events();
+    // check: flag 'netdev' should not be set
+    assert_flag_is_not_set("netdev");
 }
 
 void test_can_stop_mib(UNUSED void** state) {

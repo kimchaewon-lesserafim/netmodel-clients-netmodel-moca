@@ -71,6 +71,7 @@ int main(void) {
     const struct CMUnitTest tests[] = {
         cmocka_unit_test(test_can_start_mib),
         cmocka_unit_test(test_upstream_flag_is_set_and_cleared),
+        cmocka_unit_test(test_netdev_flag_is_set_and_cleared),
         cmocka_unit_test(test_can_stop_mib),
     };
     return cmocka_run_group_tests(tests, test_setup, test_teardown);

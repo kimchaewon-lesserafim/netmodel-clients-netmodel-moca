@@ -108,14 +108,17 @@ static amxs_status_t status_action_cb(const amxs_sync_entry_t* sync_entry UNUSED
     const char* netmodel_intf = GET_CHAR(data, "path");
     const char* status = GETP_CHAR(data, "parameters.Status");
     bool is_up = false;
+    bool is_present = false;
 
     SAH_TRACEZ_INFO(ME, "Mib action triggered");
 
     when_false((direction == amxs_sync_a_to_b), exit);
 
     is_up = !string_empty(status) && (strcmp(status, "Up") == 0);
+    is_present = !string_empty(status) && (strcmp(status, "NotPresent") != 0);
 
     update_flag(netmodel_intf, "moca-up", is_up);
+    update_flag(netmodel_intf, "netdev", is_present);
 exit:
     return amxs_status_ok;
 }
@@ -160,7 +163,7 @@ int mib_removed(UNUSED const char* const function_name,
                 amxc_var_t* args,
                 UNUSED amxc_var_t* ret) {
     netmodel_unsubscribe(args, &mib);
-    update_flag(GET_CHAR(args, "object"), "upstream moca-up", false);
+    update_flag(GET_CHAR(args, "object"), "upstream moca-up netdev", false);
 
     return 0;
 }
