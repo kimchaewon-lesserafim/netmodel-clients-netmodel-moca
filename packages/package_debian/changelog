@@ -1,3 +1,10 @@
+netmodel-moca (0.2.0) unstable; urgency=medium
+
+  * [MoCA] Add Support for SFP MoCA Dongles
+  * adapt synt to prpl-foundation
+
+ -- SAH bot <sahbot@softathome.com>  Thu, 26 Jun 2025 17:34:11 +0000
+
 netmodel-moca (0.1.1) unstable; urgency=medium
 
   * Fix opensource sync
